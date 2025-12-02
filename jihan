@@ -1,0 +1,1026 @@
+<style>
+    body {
+        margin: 0;
+        font-family: "Poppins", Arial, sans-serif;
+        background: linear-gradient(#e4f0ff, #97b8ff);
+        display: flex;
+        justify-content: center;
+        padding: 40px 12px;
+    }
+
+    .container {
+        max-width: 520px;
+        background: rgb(254, 254, 255);
+        border-radius: 22px;
+        padding: 40px 28px;
+        box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+    }
+
+    .tagline {
+        text-align: center;
+        font-size: 14px;
+        font-weight: 600;
+        color: #4b89ff;
+        letter-spacing: 1px;
+        margin-bottom: 16px;
+    }
+
+    h1 {
+        text-align: center;
+        font-size: 36px;
+        font-weight: 800;
+        color: #003c82;
+        line-height: 1.25;
+        margin-bottom: 16px;
+    }
+
+    h1 span {
+        color: #00a2a7;
+    }
+
+    p {
+        font-size: 15px;
+        color: #444;
+        line-height: 1.6;
+        margin-top: 20px;
+        text-align: center;
+    }
+
+    .ebook-box {
+        margin-top: 28px;
+        width: 100%;
+        height: 260px;
+        background: #d9eaff;
+        border-radius: 18px;
+        border: 2px dashed #7cb4ff;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        color: #003c82;
+        font-size: 20px;
+        font-weight: 700;
+    }
+
+    .section-title {
+        margin-top: 45px;
+        text-align: center;
+        color: #003c82;
+        font-size: 26px;
+        font-weight: 800;
+        line-height: 1.4;
+    }
+
+    .section-title span {
+        color: #00a781;
+    }
+
+    .feature-item {
+        background: #ffffff;
+        padding: 20px;
+        margin: 15px 0;
+        border-radius: 20px;
+        display: flex;
+        gap: 16px;
+        align-items: flex-start;
+        transition: transform 0.25s ease, box-shadow 0.25s ease;
+        cursor: pointer;
+    }
+
+    .feature-item:hover {
+        transform: scale(1.04) translateY(-4px);
+        box-shadow: 0 12px 25px rgba(0,0,0,0.12);
+    }
+
+    /* Feature slider */
+    .feature-slider {
+        margin-top: 25px;
+        display: flex;
+        overflow-x: auto;
+        gap: 18px;
+        padding-bottom: 12px;
+        scroll-snap-type: x mandatory;
+        scrollbar-width: thin;
+    }
+
+    .feature-card {
+        min-width: 260px;
+        background: #ffffff;
+        padding: 24px;
+        border-radius: 22px;
+        box-shadow: 0 6px 15px rgba(0,0,0,0.12);
+        scroll-snap-align: center;
+        transition: transform .25s ease, box-shadow .25s ease;
+    }
+
+    .feature-card:hover {
+        transform: scale(1.06) translateY(-6px);
+        box-shadow: 0 16px 28px rgba(0,0,0,0.18);
+    }
+
+    .feature-icon {
+        font-size: 40px;
+        margin-bottom: 10px;
+        text-align: center;
+    }
+
+    .feature-card h3 {
+        font-size: 18px;
+        text-align: center;
+        color: #003c82;
+        font-weight: 700;
+        margin-bottom: 8px;
+    }
+
+    .feature-card p {
+        text-align: center;
+        font-size: 14px;
+        color: #555;
+    }
+
+    /* Testimonial Slider */
+    .testimonial-wrapper {
+        overflow: hidden;
+        position: relative; /* <-- needed for nav buttons */
+        margin-top: 40px;
+    }
+
+    .testimonial-track {
+        display: flex;
+        transition: transform 0.5s ease;
+        /* width no longer fixed — track adapts to children */
+    }
+
+    .testimonial-card {
+        min-width: 100%;        /* ensure each slide is full width */
+        box-sizing: border-box;
+        background: white;
+        padding: 30px;
+        border-radius: 20px;
+        box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+        margin: 0;              /* remove side margins so translateX(-n * 100%) works reliably */
+    }
+
+    /* nav buttons */
+    .testimonial-nav {
+        position: absolute;
+        top: 50%;
+        transform: translateY(-50%);
+        width: 44px;
+        height: 44px;
+        display: flex;
+        align-items:center;
+        justify-content:center;
+        border-radius: 10px;
+        border: 0;
+        cursor: pointer;
+        background: rgba(11,59,102,0.06);
+        color: #0b3b66;
+        z-index: 30;
+        transition: transform .12s ease, background .12s;
+    }
+    .testimonial-nav:hover { transform: translateY(-50%) scale(1.06); background: rgba(11,59,102,0.12); }
+    #prevTest { left: 12px; }
+    #nextTest { right: 12px; }
+
+    .rating {
+        color: #FFC700;
+        font-size: 20px;
+        margin: 10px 0 15px;
+    }
+
+    .dots {
+        display: flex;
+        justify-content: center;
+        gap: 10px;
+        margin-top: 15px;
+    }
+
+    .dot {
+        width: 12px;
+        height: 12px;
+        border-radius: 50%;
+        background: #cfcfcf;
+        transition: 0.3s;
+    }
+
+    .dot.active {
+        background: #15C37D;
+        width: 26px;
+        border-radius: 20px;
+    }
+
+    /* NEW: Interactive Offer Card */
+    .offer-section {
+        margin-top: 40px;
+        background: #f9f9f9;
+        padding: 24px;
+        border-radius: 18px;
+        box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+    }
+
+    .offer-card {
+        display: flex;
+        flex-direction: column;
+        gap: 16px;
+    }
+
+    .offer-badge {
+        background: #ffeb3b;
+        padding: 8px;
+        border-radius: 12px;
+        text-align: center;
+        font-weight: 700;
+        color: #333;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+    }
+
+    .offer-main {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+        flex-wrap: wrap;
+        gap: 16px;
+    }
+
+    .offer-left {
+        flex: 1;
+        min-width: 220px;
+    }
+
+    .normal-price {
+        text-decoration: line-through;
+        color: #999;
+        font-size: 14px;
+        text-align: center;
+    }
+
+    .price {
+        font-size: 28px;
+        font-weight: 800;
+        color: #e91e63;
+        display: flex;
+        align-items: baseline;
+        justify-content: center;
+        gap: 4px;
+    }
+
+    .currency {
+        font-size: 18px;
+        font-weight: 600;
+        line-height: 1;
+    }
+
+    .price-sub {
+        font-size: 14px;
+        color: #666;
+        text-align: center;
+        margin-top: 4px;
+    }
+
+    .offer-bullets {
+        list-style: none;
+        padding: 0;
+        margin: 12px 0;
+        font-size: 14px;
+        color: #333;
+    }
+
+    .offer-bullets li {
+        margin-bottom: 8px;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+    }
+
+    .offer-meta {
+        margin-top: 16px;
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+    }
+
+    .progress-wrap {
+        background: #e0e0e0;
+        border-radius: 10px;
+        overflow: hidden;
+        height: 8px;
+    }
+
+    .progress {
+        height: 100%;
+        background: #4caf50;
+        width: 0;
+        transition: width 0.4s ease;
+    }
+
+    .stock-info {
+        display: flex;
+        justify-content: space-between;
+        font-size: 14px;
+        color: #333;
+    }
+
+    .guarantee {
+        display: flex;
+        align-items: center;
+        gap: 4px;
+    }
+
+    .cta-btn {
+        background: #007bff;
+        color: white;
+        padding: 12px;
+        border: none;
+        border-radius: 8px;
+        font-size: 16px;
+        font-weight: 700;
+        cursor: pointer;
+        transition: background 0.3s ease;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+    }
+
+    .cta-btn:hover {
+        background: #0056b3;
+    }
+
+    /* Modal styles */
+    .modal {
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: rgba(0,0,0,0.7);
+        display: none;
+        align-items: center;
+        justify-content: center;
+        z-index: 1000;
+    }
+
+    .modal-card {
+        background: white;
+        padding: 24px;
+        border-radius: 12px;
+        max-width: 400px;
+        width: 100%;
+        position: relative;
+        box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+    }
+
+    .modal-close {
+        position: absolute;
+        top: 16px;
+        right: 16px;
+        background: none;
+        border: none;
+        font-size: 18px;
+        cursor: pointer;
+    }
+
+    .payment-options {
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+        margin-top: 16px;
+    }
+
+    .payment-options label {
+        background: #f1f1f1;
+        padding: 12px;
+        border-radius: 8px;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        transition: background 0.3s ease;
+    }
+
+    .payment-options input {
+        display: none;
+    }
+
+    .payment-options label:hover {
+        background: #e1e1e1;
+    }
+
+    .purchase-confirm {
+        background: #28a745;
+        color: white;
+        padding: 12px;
+        border: none;
+        border-radius: 8px;
+        font-size: 16px;
+        font-weight: 700;
+        cursor: pointer;
+        transition: background 0.3s ease;
+        width: 100%;
+    }
+
+    .purchase-confirm:hover {
+        background: #218838;
+    }
+
+    /* Confetti styles */
+    .confetti-root {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        pointer-events: none;
+        overflow: hidden;
+        display: none;
+    }
+
+    .confetti {
+        position: absolute;
+        bottom: 100%;
+        width: 10px;
+        height: 10px;
+        opacity: 0.8;
+        animation: fall 1.2s forwards, drift 1.2s forwards;
+    }
+
+    @keyframes fall {
+        to {
+            transform: translateY(100vh) rotate(720deg);
+        }
+    }
+
+    @keyframes drift {
+        0% {
+            transform: translateX(0);
+        }
+        100% {
+            transform: translateX(calc(var(--drift) * 1px));
+        }
+    }
+
+    /* FAQ styles: modern, animated, searchable accordion */
+    .faq-section {
+        margin-top: 44px;
+        background: linear-gradient(180deg,#f6fbff 0,#ecf8ff 60%);
+        padding: 28px;
+        border-radius: 18px;
+        box-shadow: 0 18px 48px rgba(2,30,80,0.07);
+        border: 1px solid rgba(8,35,85,0.04);
+    }
+
+    .faq-head {
+        display:flex;
+        gap:14px;
+        align-items:center;
+        justify-content:space-between;
+        margin-bottom:18px;
+    }
+    .faq-title {
+        display:flex;
+        gap:12px;
+        align-items:center;
+    }
+    .faq-title .emoji { font-size:28px; background:linear-gradient(90deg,#fff 0,#f2fbff 100%); padding:8px; border-radius:10px; box-shadow:0 8px 24px rgba(2,30,80,0.06); }
+    .faq-title h2 { margin:0; font-size:20px; color:#0b3b66; font-weight:900; }
+    .faq-controls { display:flex; gap:10px; align-items:center; }
+
+    .faq-search {
+        display:flex;
+        align-items:center;
+        gap:8px;
+        background:white;
+        padding:8px;
+        border-radius:12px;
+        border: 1px solid rgba(10,30,80,0.06);
+        width:320px;
+        box-shadow: 0 8px 18px rgba(3,20,60,0.03);
+    }
+    .faq-search input {
+        border:0; outline:none; width:100%; font-size:13px; padding:6px 6px;
+    }
+
+    .faq-actions button {
+        border:0; background:#0aa2ff; color:white; padding:8px 12px; border-radius:10px; font-weight:700; cursor:pointer;
+        box-shadow: 0 8px 20px rgba(10,162,167,0.12); transition:transform .12s ease;
+    }
+    .faq-actions button.secondary { background:transparent; color:#0b3b66; border:1px solid rgba(11,59,102,0.06); box-shadow:none; }
+
+    .faq-list { margin-top:8px; display:flex; flex-direction:column; gap:10px; }
+
+    /* accordion item */
+    .faq-item {
+        background: #ffffff;
+        border-radius: 12px;
+        overflow: hidden;
+        border: 1px solid rgba(11,59,102,0.04);
+        box-shadow: 0 10px 30px rgba(6,30,80,0.03);
+        transition: transform .18s ease, box-shadow .18s ease;
+    }
+    .faq-item:hover { transform: translateY(-6px); box-shadow: 0 22px 46px rgba(6,30,80,0.06); }
+
+    .faq-q {
+        display:flex;
+        align-items:center;
+        gap:12px;
+        padding:14px 16px;
+        cursor:pointer;
+        user-select:none;
+    }
+    .faq-q .num { width:36px; height:36px; display:flex; align-items:center; justify-content:center; border-radius:10px; background:linear-gradient(90deg,#e8f9f6,#eef8ff); color:#036; font-weight:800; font-size:14px; }
+    .faq-q h4 { margin:0; font-size:15px; color:#0b2b44; font-weight:800; line-height:1.2; flex:1; }
+    .faq-q .toggle-icon { width:38px; height:38px; display:flex; align-items:center; justify-content:center; border-radius:10px; transition: transform .25s cubic-bezier(.2,.9,.28,1); color:#0b3b66; }
+
+    .faq-a {
+        padding: 12px 16px 18px 66px;
+        font-size:14px;
+        color:#334155;
+        border-top: 1px solid rgba(11,59,102,.03);
+        max-height: 0;
+        overflow: hidden;
+        transition: max-height .32s ease, padding .26s ease;
+    }
+
+    /* open state */
+    .faq-item.open .faq-a { max-height: 360px; padding: 14px 16px 18px 66px; }
+    .faq-item.open .toggle-icon { transform: rotate(180deg); }
+
+    /* subtle highlight for active */
+    .faq-item.open .num { background: linear-gradient(90deg,#19c37f,#0aa1ff); color:white; box-shadow: 0 8px 30px rgba(10,162,167,0.12); }
+
+    /* helper when filtered */
+    .faq-item.hidden { display:none !important; }
+
+    /* responsive tweaks */
+    @media(max-width:760px) {
+        .faq-search { width: 160px; }
+        .faq-head { flex-direction:column; align-items:flex-start; gap:10px; }
+    }
+
+    /* Floating Button */
+.floating-btn {
+    position: fixed;
+    left: 50%;
+    bottom: 22px;
+    transform: translateX(-50%) translateY(0);
+    justify-content: center;
+    background: #ffbaba;
+    color: white;
+    padding: 16px 22px;
+    font-size: 16px;
+    font-weight: 700;
+    border-radius: 50px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+    cursor: pointer;
+    z-index: 9999;
+    animation: floatCenter 2.5s ease-in-out infinite;
+    transition: transform 0.2s ease;
+}
+
+.floating-btn:hover {
+    transform: translateX(-50%) translateY(-4px) scale(1.08);
+}
+
+/* Efek melayang - center-safe */
+@keyframes floatCenter {
+    0% { transform: translateX(-50%) translateY(0px); }
+    50% { transform: translateX(-50%) translateY(-8px); }
+    100% { transform: translateX(-50%) translateY(0px); }
+}
+
+
+</style>
+
+<body>
+
+<div class="container">
+
+    <div class="tagline">LAUNDRY SUKSES</div>
+
+    <p style="text-align:center; font-size:15px; margin-top:-4px;">
+        💰 Modal Rendah, Profit Maksimal!
+    </p>
+
+    <h1>
+        Bangun Bisnis Laundry Rumahan yang Cepat Balik Modal 
+        <span>Pemula Wajib Punya!</span>
+    </h1>
+
+    <p>
+        Jangan buang waktu dan modal Anda!  
+        E-book panduan praktis 2024 ini adalah <b>jalan pintas</b> untuk memulai bisnis laundry kiloan dari nol, khusus pemula yang ingin langsung profit.
+    </p>
+
+    <div class="ebook-box">
+        E-BOOK
+    </div>
+
+    <h2 style="color: red; text-align: center; margin-top:40px;">KESALAHAN FATAL PEMULA</h2>
+
+    <div class="feature-item" style="background:#E7F3FF;"><div class="coin">🤯</div><div><h3>Modal Bengkak Tanpa Perencanaan</h3><p>Terlalu banyak beli mesin mahal & gagal budgeting.</p></div></div>
+
+    <div class="feature-item" style="background:#E7F3FF;"><div class="coin">✖️</div><div><h3>Tidak Tahu Cara Menarik Pelanggan</h3><p>Masih pasrah menunggu pelanggan datang.</p></div></div>
+
+    <div class="feature-item" style="background:#E7F3FF;"><div class="coin">💲</div><div><h3>Penentuan Harga Salah</h3><p>Margin tipis, sulit balik modal.</p></div></div>
+
+    <div class="feature-item" style="background:#E7F3FF;"><div class="coin">😥</div><div><h3>Proses Kerja Lambat</h3><p>Sering salah & menimbulkan komplain.</p></div></div>
+
+
+    <h2 class="section-title">
+        Di Dalam E-book Ini, Anda Akan <span>Pelajari Semua Rahasia</span>
+    </h2>
+
+    <p style="margin-bottom:12px;">Langkah demi langkah untuk pemula.</p>
+
+    <!-- Feature Slider -->
+    <div class="feature-slider">
+        <div class="feature-card"><div class="feature-icon">📊</div><h3>Rencana Anggaran</h3><p>Detail modal awal & cara hitung BEP.</p></div>
+        <div class="feature-card"><div class="feature-icon">📍</div><h3>Strategi Lokasi</h3><p>Pelanggan datang tanpa iklan mahal.</p></div>
+        <div class="feature-card"><div class="feature-icon">📈</div><h3>Marketing Laundry</h3><p>Trik promosi hemat & efektif.</p></div>
+        <div class="feature-card"><div class="feature-icon">🧺</div><h3>Standar Operasional</h3><p>Cepat, rapi, minim komplain.</p></div>
+    </div>
+
+    <!-- TESTIMONI SLIDER 3 ITEM -->
+    <div class="testimonial-wrapper">
+        <div class="testimonial-track" id="testimonialTrack">
+
+            <!-- Slide 1 -->
+            <div class="testimonial-card">
+                <div class="testimonial-header">
+                    <div class="avatar">A</div>
+                    <div><b>Andi</b><br><span style="color:#555;">Depok</span></div>
+                </div>
+                <div class="rating">★★★★★</div>
+                <p>E-book ini jelas banget! Saya akhirnya ngerti cara hitung harga dan mulai dapat pelanggan tetap.</p>
+            </div>
+
+            <!-- Slide 2 -->
+            <div class="testimonial-card">
+                <div class="testimonial-header">
+                    <div class="avatar">R</div>
+                    <div><b>Rina</b><br><span style="color:#555;">Bogor</span></div>
+                </div>
+                <div class="rating">★★★★★</div>
+                <p>Dari nol sampai buka laundry rumahan. Pelan tapi pasti, omzet naik tiap minggu!</p>
+            </div>
+
+            <!-- Slide 3 -->
+            <div class="testimonial-card">
+                <div class="testimonial-header">
+                    <div class="avatar">F</div>
+                    <div><b>Fahri</b><br><span style="color:#555;">Jakarta</span></div>
+                </div>
+                <div class="rating">★★★★★</div>
+                <p>Panduan paling lengkap. Praktis & mudah dipahami. Pantas banyak direkomendasikan.</p>
+            </div>
+
+        </div>
+
+        <!-- new nav buttons -->
+        <button id="prevTest" class="testimonial-nav" aria-label="Sebelumnya">‹</button>
+        <button id="nextTest" class="testimonial-nav" aria-label="Berikutnya">›</button>
+
+        <div class="dots">
+            <div class="dot active" id="dot1"></div>
+            <div class="dot" id="dot2"></div>
+            <div class="dot" id="dot3"></div>
+        </div>
+    </div>
+
+     <section class="faq-section" aria-label="FAQ Bisnis Laundry — Interaktif">
+        <div class="faq-head">
+            <div class="faq-title">
+                <div class="emoji">❓</div>
+                <div>
+                    <h2>FAQ Bisnis Laundry</h2>
+                    <div style="font-size:13px; color:#6b7280; margin-top:6px;">Pertanyaan umum yang sering ditanyakan pemula — praktis & langsung ke inti.</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="faq-list" id="faqList" role="list">
+            <article class="faq-item" data-keywords="modal modal awal biaya investasi">
+                <div class="faq-q" tabindex="0" role="button" aria-expanded="false">
+                    <div class="num">1</div>
+                    <h4>Berapa perkiraan modal minimal untuk memulai usaha laundry rumahan?</h4>
+                    <div class="toggle-icon">+</div>
+                </div>
+                <div class="faq-a">
+                    Di e-book kami tunjukkan skenario modal efisien — mulai dari yang sangat hemat (~Rp5 juta) sampai opsi penuh. Tiap langkah dilengkapi daftar belanja, prioritas, dan cara mengelola sisa modal supaya cepat balik modal.
+                </div>
+            </article>
+
+            <article class="faq-item" data-keywords="bep balik modal waktu durasi">
+                <div class="faq-q" tabindex="0" role="button" aria-expanded="false">
+                    <div class="num">2</div>
+                    <h4>Berapa lama rata-rata waktu yang dibutuhkan untuk balik modal (BEP)?</h4>
+                    <div class="toggle-icon">+</div>
+                </div>
+                <div class="faq-a">
+                    Rata-rata 6–18 bulan tergantung harga layanan, volume order & strategi marketing. E-book memberikan template perhitungan BEP sehingga Anda dapat menghitung proyeksi berdasarkan kondisi lokal.
+                </div>
+            </article>
+
+            <article class="faq-item" data-keywords="pemula cocok langkah belajar">
+                <div class="faq-q" tabindex="0" role="button" aria-expanded="false">
+                    <div class="num">3</div>
+                    <h4>Apakah e-book ini cocok untuk pemula total yang belum pernah bisnis?</h4>
+                    <div class="toggle-icon">+</div>
+                </div>
+                <div class="faq-a">
+                    Cocok sekali — dirancang untuk pemula, dengan checklist langkah demi langkah, contoh biaya nyata, dan template SOP yang bisa langsung dipakai.
+                </div>
+            </article>
+
+            <article class="faq-item" data-keywords="beda panduan gratis keunggulan">
+                <div class="faq-q" tabindex="0" role="button" aria-expanded="false">
+                    <div class="num">4</div>
+                    <h4>Apa perbedaan e-book ini dibanding panduan gratis di internet?</h4>
+                    <div class="toggle-icon">+</div>
+                </div>
+                <div class="faq-a">
+                    E-book menyusun materi secara sistematis (dari modal, harga, operasi, hingga pemasaran) + bonus template berharga yang langsung dipakai. Tidak perlu menyusun potongan informasi sendiri.
+                </div>
+            </article>
+
+            <article class="faq-item" data-keywords="jaminan berhasil garansi sukses">
+                <div class="faq-q" tabindex="0" role="button" aria-expanded="false">
+                    <div class="num">5</div>
+                    <h4>Apakah ada jaminan 100% bisnis saya akan berhasil?</h4>
+                    <div class="toggle-icon">+</div>
+                </div>
+                <div class="faq-a">
+                    Tidak ada jaminan mutlak — tapi kami berikan metode, template & langkah teruji yang mengurangi risiko dan mempercepat hasil bila Anda ikuti secara konsisten.
+                </div>
+            </article>
+        </div>
+    </section>
+
+
+    <!-- NEW: Interactive Offer Card -->
+    <div class="offer-section" id="offer" aria-label="Penawaran Paket Lengkap">
+        <div class="offer-card">
+            <div class="offer-badge">PALING LARIS & DIREKOMENDASIKAN</div>
+            <div class="offer-main">
+                <div class="offer-left">
+                    <div class="normal-price">Harga Normal Rp324.000</div>
+                    <div class="price">
+                        <span class="currency">Rp</span>
+                        <span id="animatedPrice">324000</span>
+                    </div>
+                    <div class="price-sub">Hemat Ratusan Ribu · Akses Seumur Hidup</div>
+
+                    <ul class="offer-bullets">
+                        <li>📘 E-book Utama: "Cepat Balik Modal"</li>
+                        <li>✅ Bonus 1: Template SOP Operasional</li>
+                        <li>✅ Bonus 2: Spreadsheet Perhitungan</li>
+                        <li>✅ Bonus 3: Checklist Peralatan & Merek</li>
+                    </ul>
+
+                    <div class="offer-meta">
+                        <div class="progress-wrap" aria-hidden="true">
+                            <div class="progress" id="stockProgress"></div>
+                        </div>
+                        <div class="stock-info">
+                            <div id="stockText">Tersisa <strong id="stockCount">12</strong> paket diskon</div>
+                            <div class="guarantee">🔒 Garansi Uang Kembali 7 Hari</div>
+                        </div>
+                    </div>
+
+              </center><button id="buyBtn" class="cta-btn">AMBIL PAKET LENGKAP <span class="cta-price">(Rp149.000)</span></button>
+                   
+                </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Modal -->
+        <div id="purchaseModal" class="modal" role="dialog" aria-modal="true" aria-hidden="true">
+            <div class="modal-card">
+                <button id="closeModal" class="modal-close" aria-label="Tutup">✕</button>
+                <h3>Ambil Paket Lengkap</h3>
+                <p>Pilih metode pembayaran & isi data singkat untuk melanjutkan.</p>
+                <form id="purchaseForm">
+                    <input type="text" name="name" placeholder="Nama lengkap" required />
+                    <input type="tel" name="phone" placeholder="Nomor WA" required />
+                    <div class="payment-options">
+                        <label><input type="radio" name="pay" value="va" checked /> Transfer VA</label>
+                        <label><input type="radio" name="pay" value="e-wallet" /> E-Wallet</label>
+                        <label><input type="radio" name="pay" value="cod" /> Bayar di Tempat</label>
+                    </div>
+                    <button type="submit" class="purchase-confirm">Bayar Rp149.000</button>
+                </form>
+            </div>
+            <div id="confettiRoot" class="confetti-root" aria-hidden="true"></div>
+        </div>
+    </div>
+
+   <a href="#offer" class="floating-btn">
+    📘 Dapatkan E-Book
+</a>
+ 
+   
+</div>
+
+<script>
+
+const slider = document.querySelector('.feature-slider');
+let speed = 0.35;
+
+function autoScroll() {
+    slider.scrollLeft += speed;
+
+    if (slider.scrollLeft + slider.clientWidth >= slider.scrollWidth || slider.scrollLeft <= 0) {
+        speed = -speed;
+    }
+
+    requestAnimationFrame(autoScroll);
+}
+autoScroll();
+
+
+let index = 0;
+const track = document.getElementById("testimonialTrack");
+const dots = Array.from(document.querySelectorAll('.dot'));
+const prevBtn = document.getElementById('prevTest');
+const nextBtn = document.getElementById('nextTest');
+const slides = track ? Array.from(track.children) : [];
+const total = slides.length || 1;
+let autoTimer = null;
+
+// centralized slide move (robust)
+function moveSliderTo(i) {
+    index = ((i % total) + total) % total; // clamp cyclic
+    if (!track) return;
+    track.style.transform = `translateX(-${index * 100}%)`;
+    dots.forEach(d => d.classList.remove('active'));
+    if (dots[index]) dots[index].classList.add('active');
+}
+
+// previous / next
+function nextSlide() { moveSliderTo(index + 1); }
+function prevSlide() { moveSliderTo(index - 1); }
+
+// auto play with hover pause
+function startAuto() {
+    stopAuto();
+    autoTimer = setInterval(nextSlide, 3000);
+}
+function stopAuto() {
+    if (autoTimer) { clearInterval(autoTimer); autoTimer = null; }
+}
+
+nextBtn.addEventListener('click', () => { stopAuto(); nextSlide(); startAuto(); });
+prevBtn.addEventListener('click', () => { stopAuto(); prevSlide(); startAuto(); });
+
+// make dots clickable
+dots.forEach((d, i) => d.addEventListener('click', () => { stopAuto(); moveSliderTo(i); startAuto(); }));
+
+// pause on hover
+const wrapper = document.querySelector('.testimonial-wrapper');
+if (wrapper) {
+    wrapper.addEventListener('mouseenter', stopAuto);
+    wrapper.addEventListener('mouseleave', startAuto);
+}
+
+// init
+moveSliderTo(0);
+startAuto();
+
+
+    // Interactive offer scripts
+    const animatedPriceEl = document.getElementById('animatedPrice');
+    const buyBtn = document.getElementById('buyBtn');
+    const modal = document.getElementById('purchaseModal');
+    const closeModal = document.getElementById('closeModal');
+    const stockCountEl = document.getElementById('stockCount');
+    const progressEl = document.getElementById('stockProgress');
+    const confettiRoot = document.getElementById('confettiRoot');
+    let stock = 12;
+    const START = 324000, TARGET = 149000;
+
+    // Animate price from START to TARGET on load
+    (function animatePrice() {
+        const el = animatedPriceEl;
+        let current = START;
+        const duration = 1300;
+        const start = performance.now();
+        function tick(now) {
+            let t = Math.min((now - start) / duration, 1);
+            // ease out
+            t = 1 - Math.pow(1 - t, 3);
+            const value = Math.round(START + (TARGET - START) * t);
+            el.textContent = value.toLocaleString('id-ID');
+            if (t < 1) requestAnimationFrame(tick);
+        }
+        requestAnimationFrame(tick);
+    })();
+
+    // Stock progress & countdown
+    function renderStock() {
+        stockCountEl.textContent = stock;
+        // progress from 12 -> 0
+        const pct = ((12 - stock) / 12) * 100;
+        progressEl.style.width = pct + '%';
+        if (stock <= 0) {
+            buyBtn.textContent = 'Maaf, stok habis';
+            buyBtn.disabled = true;
+            buyBtn.classList.add('disabled');
+        }
+    }
+    renderStock();
+
+    // simulate purchases (decreases stock slowly)
+    setInterval(() => {
+        if (stock > 0 && Math.random() > 0.45) {
+            stock--;
+            renderStock();
+        }
+    }, 7000);
+
+    // CTA opens modal
+    buyBtn.addEventListener('click', () => {
+        if (stock <= 0) return;
+        modal.setAttribute('aria-hidden', 'false');
+        modal.style.display = 'flex';
+    });
+
+    // Close modal
+    closeModal.addEventListener('click', close);
+    modal.addEventListener('click', (e) => { if (e.target === modal) close(); });
+    function close() {
+        modal.setAttribute('aria-hidden', 'true');
+        modal.style.display = 'none';
+    }
+
+    // On form submit, show confetti and reduce stock
+    document.getElementById('purchaseForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        if (stock <= 0) return alert('Maaf, stok sudah habis.');
+        // fake purchase: reduce stock by 1, close modal, show confetti
+        stock = Math.max(0, stock - 1);
+        renderStock();
+        close();
+        burstConfetti();
+        // show confirmation (simple)
+        buyBtn.textContent = 'Berhasil! Cek WA Anda';
+        setTimeout(() => buyBtn.textContent = 'AMBIL PAKET LENGKAP (Rp149.000)', 2200);
+    });
+
+    // Small confetti generator (lightweight)
+    function burstConfetti() {
+        confettiRoot.innerHTML = '';
+        const colors = ['#2BC66B','#00A2A7','#15C37D','#FFD166','#FF6B6B'];
+        for (let i=0;i<20;i++) {
+            const d = document.createElement('div');
+            d.className = 'confetti';
+            d.style.background = colors[i % colors.length];
+            d.style.left = Math.random() * 80 + 10 + '%';
+            d.style.transform = `rotate(${Math.random()*360}deg)`;
+            confettiRoot.appendChild(d);
+            // auto remove
+            setTimeout(()=> d.remove(), 1800);
+        }
+    }
+
+    // FAQ interactivity
+    const faqItems = document.querySelectorAll('.faq-item');
+    const faqSearch = document.getElementById('faqSearch');
+    const expandAllBtn = document.getElementById('expandAll');
+    const collapseAllBtn = document.getElementById('collapseAll');
+
+    // Toggle FAQ answer visibility
+    faqItems.forEach(item => {
+        const q = item.querySelector('.faq-q');
+        q.addEventListener('click', () => {
+            const isOpen = item.classList.toggle('open');
+            q.setAttribute('aria-expanded', isOpen);
+        });
+    });
+
+    // Expand or collapse all FAQs
+    expandAllBtn.addEventListener('click', () => {
+        faqItems.forEach(item => {
+            item.classList.add('open');
+            item.querySelector('.faq-q').setAttribute('aria-expanded', 'true');
+        });
+    });
+
+    collapseAllBtn.addEventListener('click', () => {
+        faqItems.forEach(item => {
+            item.classList.remove('open');
+            item.querySelector('.faq-q').setAttribute('aria-expanded', 'false');
+        });
+    });
+
+    // Search FAQ
+    faqSearch.addEventListener('input', () => {
+        const query = faqSearch.value.toLowerCase();
+        faqItems.forEach(item => {
+            const text = item.textContent.toLowerCase();
+            const isMatch = text.includes(query);
+            item.style.display = isMatch ? 'block' : 'none';
+        });
+    });
+</script>
